@@ -63,4 +63,7 @@ backend.add(import('@backstage/plugin-kubernetes-backend'));
 backend.add(import('@backstage/plugin-notifications-backend'));
 backend.add(import('@backstage/plugin-signals-backend'));
 
+// n8n plugin
+backend.add(import('@internal/backstage-plugin-n8n-backend'));
+
 backend.start();

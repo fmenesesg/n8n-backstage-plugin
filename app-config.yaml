@@ -94,6 +94,10 @@ catalog:
       rules:
         - allow: [User, Group]
 
+    # Local example n8n entities
+    - type: file
+      target: ../../examples/n8n-example-entity.yaml
+
     ## Uncomment these lines to add more example data
     # - type: url
     #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/all.yaml
@@ -106,6 +110,20 @@ catalog:
 
 kubernetes:
   # see https://backstage.io/docs/features/kubernetes/configuration for kubernetes configuration options
+
+# n8n plugin configuration
+n8n:
+  environments:
+    dev:
+      #baseUrl: ${N8N_DEV_BASE_URL}
+      #apiKey: ${N8N_DEV_API_KEY}
+      baseUrl: http://localhost:5678
+      apiKey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3OWM5OTQyOS1lMDc4LTQ0MjAtOGRkZS1mOTdjNTZmNTE4MzAiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzY3NzI2MzQ1fQ.mKd5k4-WVnDLis2WodVqrCGYmtUc3rfRTx9UYSzByyY
+    prod:
+      #baseUrl: ${N8N_PROD_BASE_URL}
+      #apiKey: ${N8N_PROD_API_KEY}
+      baseUrl: http://localhost:5678
+      apiKey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3OWM5OTQyOS1lMDc4LTQ0MjAtOGRkZS1mOTdjNTZmNTE4MzAiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzY3NzI2MzQ1fQ.mKd5k4-WVnDLis2WodVqrCGYmtUc3rfRTx9UYSzByyY
 
 # see https://backstage.io/docs/permissions/getting-started for more on the permission framework
 permission:

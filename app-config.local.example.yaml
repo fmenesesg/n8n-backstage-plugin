@@ -1,0 +1,23 @@
+# Example local configuration for n8n plugin development
+# Copy this file to app-config.local.yaml and fill in your values
+
+# n8n plugin configuration
+n8n:
+  environments:
+    dev:
+      baseUrl: https://n8n-dev.example.com
+      apiKey: your-dev-api-key-here
+    prod:
+      baseUrl: https://n8n-prod.example.com
+      apiKey: your-prod-api-key-here
+
+# Alternative: Use environment variables (recommended for security)
+# n8n:
+#   environments:
+#     dev:
+#       baseUrl: ${N8N_DEV_BASE_URL}
+#       apiKey: ${N8N_DEV_API_KEY}
+#     prod:
+#       baseUrl: ${N8N_PROD_BASE_URL}
+#       apiKey: ${N8N_PROD_API_KEY}
+

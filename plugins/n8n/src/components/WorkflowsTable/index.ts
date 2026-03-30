@@ -1,0 +1,2 @@
+export { WorkflowsTable } from './WorkflowsTable';
+

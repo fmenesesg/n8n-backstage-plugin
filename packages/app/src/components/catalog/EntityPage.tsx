@@ -58,6 +58,11 @@ import {
   isKubernetesAvailable,
 } from '@backstage/plugin-kubernetes';
 
+import {
+  EntityN8nContent,
+  isN8nAvailable,
+} from '@internal/backstage-plugin-n8n';
+
 const techdocsContent = (
   <EntityTechdocsContent>
     <TechDocsAddons>
@@ -186,6 +191,14 @@ const serviceEntityPage = (
     <EntityLayout.Route path="/docs" title="Docs">
       {techdocsContent}
     </EntityLayout.Route>
+
+    <EntityLayout.Route
+      path="/n8n"
+      title="n8n"
+      if={isN8nAvailable}
+    >
+      <EntityN8nContent />
+    </EntityLayout.Route>
   </EntityLayout>
 );
 
@@ -220,6 +233,14 @@ const websiteEntityPage = (
 
     <EntityLayout.Route path="/docs" title="Docs">
       {techdocsContent}
+    </EntityLayout.Route>
+
+    <EntityLayout.Route
+      path="/n8n"
+      title="n8n"
+      if={isN8nAvailable}
+    >
+      <EntityN8nContent />
     </EntityLayout.Route>
   </EntityLayout>
 );

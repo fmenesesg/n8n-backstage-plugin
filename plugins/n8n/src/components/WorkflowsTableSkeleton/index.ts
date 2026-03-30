@@ -1,0 +1,1 @@
+export { WorkflowsTableSkeleton } from './WorkflowsTableSkeleton';

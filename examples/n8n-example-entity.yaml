@@ -1,0 +1,65 @@
+---
+# Example entity with n8n integration enabled using workflow ID
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: order-service
+  title: Order Service
+  description: |
+    Microservice that handles order processing.
+    This service has n8n workflows for image generation.
+  annotations:
+    # Enable n8n integration
+    n8n.io/enabled: "true"
+    # You can use either workflow IDs or names (case-insensitive)
+    # Using workflow ID:
+    n8n.io/workflows: |
+      evPcC9Xg76MfdBTVJNwQe
+  tags:
+    - microservice
+    - n8n
+    - orders
+spec:
+  type: service
+  lifecycle: production
+  owner: platform-team
+  system: e-commerce
+
+---
+# Another example entity without n8n (tab won't appear)
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: user-service
+  title: User Service
+  description: Microservice for user management. No n8n workflows configured.
+  tags:
+    - microservice
+    - users
+spec:
+  type: service
+  lifecycle: production
+  owner: platform-team
+  system: e-commerce
+
+---
+# Example with n8n enabled but no specific workflows (shows ALL workflows)
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: notification-hub
+  title: Notification Hub
+  description: |
+    Central notification service.
+    Configured to show ALL available n8n workflows (no filter).
+  annotations:
+    n8n.io/enabled: "true"
+    # No n8n.io/workflows annotation = shows all workflows
+  tags:
+    - service
+    - notifications
+    - n8n
+spec:
+  type: service
+  lifecycle: production
+  owner: platform-team
